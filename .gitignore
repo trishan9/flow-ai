@@ -1,0 +1,8 @@
+FlowAI_Design/
+.claude
+
+# Local runtime logs
+backend/_*.log
+backend/_*.log.out
+frontend/_*.log
+frontend/_*.log.out
