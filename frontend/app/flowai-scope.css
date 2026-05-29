@@ -1,0 +1,495 @@
+/* ──────────────────────────────────────────────────────────────
+   FlowAI design system - scoped under .flowai-scope so its token
+   semantics (e.g. --muted as muted *text*) do not collide with the
+   shadcn tokens defined on :root. Ported from the design reference
+   (FlowAI/src/styles/flowai.css). Keyframes are hoisted to global.
+   ────────────────────────────────────────────────────────────── */
+
+.flowai-scope {
+  /* ── shadcn bridge ──────────────────────────────────────────────────────
+     FlowAI redefines `--muted` as muted *text*, but shadcn/Tailwind utilities
+     (bg-muted, text-muted-foreground …) read the `--color-*` vars, where
+     `--muted` means a near-white *background*. Re-point the Tailwind-facing
+     colour vars here so shadcn components render correctly INSIDE this scope
+     while FlowAI's own `var(--muted)` usages keep their text semantics.
+     Everything else (primary/border/ring/radius) already matches. */
+  --color-muted: oklch(0.97 0 0);
+  --color-muted-foreground: oklch(0.5 0.02 155);
+  --color-accent: oklch(0.96 0.02 148);
+  --color-accent-foreground: oklch(0.205 0 0);
+  --color-background: #ffffff;
+  --color-foreground: #0b1410;
+
+  --bg: #f5f7f6;
+  --surface: #ffffff;
+  --surface-2: #f8faf9;
+  --surface-3: #e8eeeb;
+  --border: #e1e8e4;
+  --border-strong: #c9d4ce;
+  --fg: #0b1410;
+  --fg-2: #2f3a34;
+  --muted: #6a7570;
+  --muted-2: #99a39d;
+  --primary: #15803d;
+  --primary-hover: #126e34;
+  --primary-fg: #ffffff;
+  --primary-soft: #ecfdf3;
+  --primary-soft-2: #d8f5e1;
+  --ring: #15803d;
+  --success: #15803d;
+  --success-soft: #ecfdf3;
+  --warning: #b45309;
+  --warning-soft: #fffbeb;
+  --danger: #c2410c;
+  --danger-soft: #fef2f2;
+  --info: #1d4ed8;
+  --info-soft: #eff6ff;
+  --violet: #7c3aed;
+  --violet-soft: #f5f3ff;
+  --pink: #db2777;
+  --orange: #ea580c;
+  --emerald: #16a34a;
+  --ai-grad: linear-gradient(135deg, #16a34a 0%, #14b8a6 55%, #0ea5e9 100%);
+  --ai-grad-soft: linear-gradient(135deg, #ecfdf3 0%, #ecfeff 60%, #eff6ff 100%);
+  /* Elevation scale - soft, layered, premium. Use var(--shadow-*), never ad-hoc
+     rgba shadows, so depth reads consistently across every surface. */
+  --shadow-sm: 0 1px 2px rgba(11, 20, 16, 0.04), 0 1px 1px rgba(11, 20, 16, 0.02);
+  --shadow: 0 1px 3px rgba(11, 20, 16, 0.07), 0 1px 2px rgba(11, 20, 16, 0.04);
+  --shadow-md: 0 6px 20px rgba(11, 20, 16, 0.08), 0 2px 6px rgba(11, 20, 16, 0.04);
+  --shadow-lg: 0 16px 48px rgba(11, 20, 16, 0.14), 0 6px 16px rgba(11, 20, 16, 0.06);
+  --radius: 8px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --gap: 16px;
+  --row: 36px;
+  /* Spacing scale - prefer these over magic pixel values for consistent rhythm. */
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px;
+  --space-5: 20px; --space-6: 24px; --space-8: 32px; --space-10: 40px;
+  /* Motion - one shared easing + focus ring so interactions feel uniform. */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ring-shadow: 0 0 0 3px color-mix(in oklch, var(--ring) 18%, transparent);
+  --font: var(--font-inter), "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: var(--font-space-mono), "Space Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  font-family: var(--font);
+  font-feature-settings: "ss01";
+  color: var(--fg);
+  font-size: 14px;
+  line-height: 1.45;
+  background: var(--surface);
+  /* Crisper text - a small but universally-flattering premium touch. */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+
+  & * { box-sizing: border-box; }
+  & button { background: none; border: 0; cursor: pointer; padding: 0; font: inherit; color: inherit; }
+  & a { color: inherit; text-decoration: none; }
+  & input, & textarea, & select { font: inherit; color: inherit; }
+  & input, & textarea { outline: none; }
+
+  /* Buttons */
+  & .btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    height: 32px; padding: 0 12px;
+    border-radius: var(--radius-sm);
+    font-size: 13px; font-weight: 500;
+    border: 1px solid var(--border);
+    background: var(--surface); color: var(--fg);
+    transition: all 150ms cubic-bezier(0.16, 1, 0.3, 1);
+    white-space: nowrap;
+  }
+  & .btn:hover { background: var(--surface-2); border-color: var(--border-strong); }
+  & .btn-primary { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); box-shadow: 0 1px 2px rgba(21,128,61,0.15); }
+  & .btn-primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); box-shadow: 0 2px 4px rgba(21,128,61,0.2); }
+  & .btn-dark { background: var(--fg); color: #fafafa; border-color: var(--fg); box-shadow: 0 1px 2px rgba(11,20,16,0.2); }
+  & .btn-dark:hover { background: #1f2a23; box-shadow: 0 2px 4px rgba(11,20,16,0.25); }
+  /* NOTE: re-declare `background` in every coloured variant's :hover. `.btn:hover`
+     (specificity 0,2,0) otherwise overrides the variant's base background and
+     flips gradient/coloured buttons to near-white surface-2 - invisible under
+     their white text. */
+  & .btn-danger { background: var(--danger); color: white; border-color: var(--danger); box-shadow: 0 1px 2px rgba(194,65,12,0.2); }
+  & .btn-danger:hover { background: var(--danger); border-color: var(--danger); filter: brightness(0.95); box-shadow: 0 2px 4px rgba(194,65,12,0.25); }
+  & .btn-accent { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); }
+  & .btn-accent:hover { background: var(--primary); border-color: var(--primary); filter: brightness(0.95); }
+  & .btn-ghost { background: transparent; border-color: transparent; }
+  & .btn-ghost:hover { background: var(--surface-2); border-color: transparent; }
+  & .btn-sm { height: 28px; padding: 0 10px; font-size: 12.5px; border-radius: var(--radius-sm); }
+  & .btn-lg { height: 40px; padding: 0 16px; font-size: 14px; }
+  & .btn-icon { width: 32px; padding: 0; justify-content: center; }
+  & .btn-ai { background: var(--ai-grad); color: white; border-color: transparent; font-weight: 500; box-shadow: 0 2px 8px rgba(21,128,61,0.25); }
+  & .btn-ai:hover { background: var(--ai-grad); border-color: transparent; filter: brightness(1.06); box-shadow: 0 4px 12px rgba(21,128,61,0.3); }
+  & .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  /* Cards */
+  & .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); transition: box-shadow 150ms var(--ease), border-color 150ms var(--ease), transform 150ms var(--ease); }
+  /* Opt-in: add `card-interactive` to make a card lift + highlight on hover
+     (for cards that navigate/open something) - no inline styles needed. */
+  & .card-interactive { cursor: pointer; }
+  & .card-interactive:hover { box-shadow: var(--shadow-md); border-color: var(--border-strong); transform: translateY(-1px); }
+  & .card-pad { padding: 20px; }
+  & .card-header { padding: 16px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+  & .card-title { font-weight: 600; font-size: 14px; margin: 0; letter-spacing: -0.005em; }
+  & .card-sub { color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+
+  /* Inputs */
+  & .input { display: flex; align-items: center; height: 36px; padding: 0 12px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--surface); font-size: 13.5px; transition: all 150ms cubic-bezier(0.16,1,0.3,1); width: 100%; }
+  & .input:hover { border-color: var(--border-strong); }
+  & .input:focus-within { border-color: var(--ring); box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring) 12%, transparent), 0 1px 2px rgba(11,20,16,0.05); }
+  & .input input { width: 100%; background: transparent; border: 0; }
+  & .input input::placeholder { color: var(--muted-2); }
+  /* A textarea must be `display: block` - inheriting `.input`'s flex layout
+     makes it compute its own width from the cols default and leaves a gap on
+     the right instead of filling the field. */
+  & textarea.input { display: block; width: 100%; padding: 10px 12px; min-height: 80px; font-family: inherit; line-height: 1.5; resize: vertical; height: auto; }
+  & .input-lg { height: 42px; padding: 0 14px; font-size: 14px; border-radius: 8px; }
+
+  /* Badges / pills */
+  & .badge { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 500; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--fg-2); height: 20px; white-space: nowrap; }
+  & .badge-soft { background: var(--surface-2); border-color: transparent; }
+  & .badge-success { background: var(--success-soft); color: #15803d; border-color: #bbf7d0; }
+  & .badge-warning { background: var(--warning-soft); color: #b45309; border-color: #fde68a; }
+  & .badge-danger { background: var(--danger-soft); color: #b91c1c; border-color: #fecaca; }
+  & .badge-info { background: var(--info-soft); color: #1d4ed8; border-color: #bfdbfe; }
+  & .badge-violet { background: var(--violet-soft); color: #6d28d9; border-color: #ddd6fe; }
+  & .badge-ai { background: var(--ai-grad-soft); color: #6d28d9; border-color: transparent; font-weight: 500; }
+  & .badge-ai::before { content: ""; width: 6px; height: 6px; border-radius: 999px; background: var(--ai-grad); }
+  & .dot { width: 6px; height: 6px; border-radius: 999px; display: inline-block; }
+
+  /* Avatars */
+  & .av { width: 28px; height: 28px; border-radius: 999px; background: var(--surface-2); display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; color: white; flex-shrink: 0; user-select: none; }
+  & .av-sm { width: 22px; height: 22px; font-size: 10px; }
+  & .av-lg { width: 40px; height: 40px; font-size: 14px; }
+  & .av-xl { width: 64px; height: 64px; font-size: 22px; }
+
+  /* Utility */
+  & .row { display: flex; align-items: center; gap: 8px; }
+  & .col { display: flex; flex-direction: column; }
+  & .spacer { flex: 1; }
+  & .muted { color: var(--muted); }
+  & .mono { font-family: var(--font-mono); }
+  & .tnum { font-variant-numeric: tabular-nums; }
+  & .divider { height: 1px; background: var(--border); }
+  & .kbd { display: inline-flex; align-items: center; justify-content: center; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 4px; border: 1px solid var(--border); background: var(--surface); font-size: 10.5px; color: var(--muted); font-family: var(--font-mono); }
+
+  /* AI surfaces */
+  & .ai-surface { background: var(--ai-grad-soft); border: 1px solid #e9d5ff; }
+  & .ai-border { background: var(--ai-grad); padding: 1px; border-radius: var(--radius-lg); }
+  & .ai-border > .inner { background: var(--surface); border-radius: calc(var(--radius-lg) - 1px); }
+
+  /* Decisions list row - hover tint, and the source tile picks up the accent
+     so the whole row reads as one target rather than icon-plus-text. */
+  & .decision-row { transition: background-color .12s ease, border-color .12s ease; }
+  & .decision-row:hover:not([aria-current="true"]) { background: var(--surface-2) !important; border-left-color: var(--border-strong) !important; }
+  & .decision-row[aria-current="true"] .ico { color: var(--primary); }
+
+  /* Tasks - board card lifts on hover, table row tints, subtask row reveals its delete. */
+  & .task-card { box-shadow: var(--shadow-sm); transition: box-shadow .13s ease, border-color .13s ease, transform .13s ease; }
+  & .task-card:hover { box-shadow: var(--shadow-md); border-color: var(--border-strong); transform: translateY(-1px); }
+  & .task-card:active { cursor: grabbing; }
+  & .task-row { transition: background-color .1s ease; }
+  & .task-row:hover { background: var(--surface-2); }
+  & .subtask-row .subtask-del { opacity: 0; transition: opacity .12s ease; }
+  & .subtask-row:hover { background: var(--surface-2); }
+  & .subtask-row:hover .subtask-del { opacity: 1; }
+  & .meta-btn:hover { background: var(--surface-2) !important; }
+  /* Detail-sheet form controls: read as real fields, light up on hover/focus. */
+  & .field-btn { transition: border-color .12s ease, background-color .12s ease; }
+  & .field-btn:hover { background: var(--surface-2); border-color: var(--border-strong); }
+  & .attach-card .attach-del { opacity: 0; transition: opacity .12s ease; }
+  & .attach-card:hover .attach-del { opacity: 1; }
+  & .link-row .link-del { opacity: 0; transition: opacity .12s ease; }
+  & .link-row:hover { border-color: var(--border-strong); }
+  & .link-row:hover .link-del { opacity: 1; }
+
+  & .shimmer { background: linear-gradient(90deg, transparent 0%, rgba(99,102,241,0.15) 50%, transparent 100%); background-size: 200% 100%; animation: shimmer 1.6s linear infinite; }
+  /* Loading skeleton block: <div class="skeleton" style="width:…,height:…"/>
+     The base gently pulses (so it never looks frozen even mid-sweep) and a
+     highlight band sweeps across. The ::after MUST set background-size, or the
+     100%-wide gradient has nowhere to travel and the shimmer appears stuck. */
+  & .skeleton { border-radius: 6px; background: var(--surface-3); position: relative; overflow: hidden; animation: skeleton-pulse 1.8s ease-in-out infinite; }
+  & .skeleton::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 20%, rgba(255,255,255,0.7) 50%, transparent 80%); background-size: 220% 100%; animation: skeleton-sweep 1.5s ease-in-out infinite; }
+  @media (prefers-reduced-motion: reduce) {
+    & .skeleton, & .skeleton::after { animation-duration: 0s; }
+    & .skeleton { opacity: 0.7; }
+  }
+  & .live-dot { width: 6px; height: 6px; border-radius: 999px; background: var(--danger); animation: pulse-dot 1.6s ease-in-out infinite; display: inline-block; }
+  & .caret { animation: blink 1s steps(1) infinite; }
+  & .focusable:focus { outline: none; box-shadow: var(--ring-shadow); }
+  /* Consistent keyboard focus ring for every interactive control. `:focus-visible`
+     only fires on keyboard navigation, so mouse users never see it - pure a11y +
+     polish, no visual change to normal clicking. */
+  & button:focus-visible,
+  & a:focus-visible,
+  & [role="button"]:focus-visible,
+  & [tabindex="0"]:focus-visible { outline: none; box-shadow: var(--ring-shadow); }
+
+  /* Sidebar nav (used by in-page trees/panels) */
+  & .nav-item { display: flex; align-items: center; gap: 10px; padding: 7px 10px 7px 12px; border-radius: var(--radius-sm); font-size: 13.5px; color: var(--fg-2); cursor: pointer; transition: background 120ms, color 120ms; position: relative; width: 100%; margin-bottom: 2px; text-align: left; }
+  & .nav-item:hover { background: var(--surface-2); color: var(--fg); }
+  & .nav-item.active { background: var(--primary-soft); color: var(--primary); font-weight: 600; }
+  & .nav-item.active::before { content: ""; position: absolute; left: 3px; top: 7px; bottom: 7px; width: 2.5px; border-radius: 2px; background: var(--primary); }
+  & .nav-item .ico { width: 16px; height: 16px; color: var(--muted); flex-shrink: 0; transition: color 120ms; }
+  & .nav-item:hover .ico { color: var(--fg-2); }
+  & .nav-item.active .ico { color: var(--primary); }
+  & .nav-item .count { margin-left: auto; font-size: 10.5px; font-weight: 600; background: var(--surface-3); color: var(--fg-2); border-radius: 999px; padding: 0 6px; height: 16px; min-width: 16px; justify-content: center; display: inline-flex; align-items: center; }
+  & .nav-item.active .count { background: var(--primary); color: white; }
+  & .nav-item .count.alert-count { background: var(--danger); color: white; }
+
+  & .section-label { font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted-2); padding: 0 12px; margin: 14px 0 4px; display: flex; align-items: center; gap: 4px; }
+  & .section-label .label-action { margin-left: auto; opacity: 0; transition: opacity 120ms; }
+  & .section-label:hover .label-action { opacity: 1; }
+
+  /* Content area */
+  & .content { flex: 1; overflow: auto; background: var(--surface); }
+  & .content-pad { padding: 24px 32px; }
+
+  /* Grid helpers */
+  & .grid { display: grid; gap: 16px; }
+  & .grid-4 { grid-template-columns: repeat(4, 1fr); }
+  & .grid-5 { grid-template-columns: repeat(5, 1fr); }
+  & .grid-3 { grid-template-columns: repeat(3, 1fr); }
+  & .grid-2 { grid-template-columns: 1fr 1fr; }
+
+  /* ── Responsive: tablet & mobile ── */
+  @media (max-width: 899px) {
+    & .content-pad { padding: 16px 14px; }
+    & .grid-2, & .grid-3, & .grid-4, & .grid-5 { grid-template-columns: 1fr; }
+    /* Filter/view toolbars scroll sideways instead of forcing body overflow */
+    & .toolbar-scroll { overflow-x: auto; flex-wrap: nowrap; -webkit-overflow-scrolling: touch; }
+    & .toolbar-scroll::-webkit-scrollbar { height: 0; }
+  }
+
+  /* Modals - base-ui Dialog owns behaviour; these own the looks.
+     Backdrop and popup are SIBLINGS (base-ui), so the popup centres itself
+     rather than relying on the backdrop being a flex container. */
+  & .modal-backdrop { position: fixed; inset: 0; background: rgba(11,20,16,0.45); backdrop-filter: blur(2px); z-index: 200; animation: fadeIn 140ms ease-out; }
+  & .modal-backdrop[data-closed] { animation: fadeOut 120ms ease-in forwards; }
+  & .modal-popup { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 201; }
+  /* The portaled overlay wrapper must not paint the scope's surface colour. */
+  &.flowai-overlay-root { background: transparent; }
+  & .modal { background: var(--surface); border-radius: var(--radius-xl); box-shadow: 0 24px 64px rgba(11,20,16,0.2), 0 8px 16px rgba(11,20,16,0.08); border: 1px solid var(--border); max-width: calc(100vw - 40px); max-height: calc(100vh - 80px); display: flex; flex-direction: column; overflow: hidden; animation: scaleIn 180ms cubic-bezier(0.16,1,0.3,1); }
+  & .modal-popup[data-closed] .modal, & .modal-popup[data-closed] { animation: scaleOut 130ms ease-in forwards; }
+  & .modal-header { padding: 18px 22px 12px; display: flex; align-items: flex-start; gap: 12px; }
+  & .modal-title { font-size: 16px; font-weight: 600; letter-spacing: -0.015em; margin: 0; }
+  & .modal-sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
+  & .modal-body { padding: 6px 22px 18px; overflow: auto; }
+  & .modal-footer { padding: 14px 22px; border-top: 1px solid var(--border); background: var(--bg); display: flex; gap: 8px; justify-content: flex-end; }
+
+  /* Dropdown menu */
+  & .menu { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); box-shadow: 0 12px 40px rgba(11,20,16,0.12), 0 4px 12px rgba(11,20,16,0.08); padding: 6px; min-width: 200px; animation: scaleIn 140ms cubic-bezier(0.16,1,0.3,1); }
+  & .menu-item { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 7px; font-size: 13px; color: var(--fg); cursor: pointer; width: 100%; text-align: left; transition: all 120ms cubic-bezier(0.16,1,0.3,1); }
+  & .menu-item:hover { background: var(--surface-2); }
+  & .menu-item.danger { color: var(--danger); }
+  & .menu-item.danger:hover { background: var(--danger-soft); }
+  & .menu-item .ico { color: var(--muted); width: 14px; height: 14px; flex-shrink: 0; }
+  & .menu-divider { height: 1px; background: var(--border); margin: 6px 0; }
+  & .menu-label { font-size: 10.5px; color: var(--muted-2); padding: 6px 10px 4px; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600; }
+
+  /* Toast */
+  & .toast-stack { position: fixed; bottom: 24px; right: 24px; display: flex; flex-direction: column; gap: 8px; z-index: 300; pointer-events: none; }
+  & .toast { pointer-events: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); box-shadow: 0 10px 28px rgba(11,20,16,0.12), 0 2px 6px rgba(11,20,16,0.05); padding: 12px 14px; display: flex; align-items: flex-start; gap: 10px; min-width: 320px; max-width: 420px; animation: slideInUp 180ms cubic-bezier(0.16,1,0.3,1); }
+  & .toast.leaving { animation: slideOutDown 140ms forwards; }
+  & .toast .icon-cell { width: 22px; height: 22px; border-radius: 999px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  & .toast-success .icon-cell { background: var(--success-soft); color: var(--success); }
+  & .toast-info .icon-cell { background: var(--info-soft); color: var(--info); }
+  & .toast-warning .icon-cell { background: var(--warning-soft); color: var(--warning); }
+  & .toast-danger .icon-cell { background: var(--danger-soft); color: var(--danger); }
+  & .toast-ai .icon-cell { background: var(--ai-grad); color: white; }
+  & .toast-title { font-size: 13.5px; font-weight: 600; line-height: 1.3; }
+  & .toast-msg { font-size: 12.5px; color: var(--muted); margin-top: 2px; line-height: 1.4; }
+  & .toast-close { color: var(--muted-2); width: 18px; height: 18px; display: flex; align-items: center; justify-content: center; border-radius: 4px; margin-left: 4px; flex-shrink: 0; }
+  & .toast-close:hover { background: var(--surface-2); color: var(--fg); }
+
+  /* Tooltips */
+  & .tip { position: relative; }
+  & .tip[data-tip]:hover::after { content: attr(data-tip); position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); background: var(--fg); color: white; padding: 4px 8px; border-radius: 5px; font-size: 11px; white-space: nowrap; z-index: 50; pointer-events: none; animation: fadeIn 140ms; }
+
+  /* Form fields */
+  & .field { display: flex; flex-direction: column; gap: 6px; }
+  & .field-label { font-size: 12.5px; font-weight: 500; color: var(--fg-2); }
+  & .field-hint { font-size: 11.5px; color: var(--muted); }
+  & .field-error { font-size: 11.5px; color: var(--danger); }
+
+  /* Spinner */
+  & .spinner { width: 14px; height: 14px; border: 2px solid var(--surface-2); border-top-color: var(--primary); border-radius: 50%; animation: spin 0.7s linear infinite; display: inline-block; }
+  & .spin { animation: spin 0.7s linear infinite; }
+
+  /* Progress bar */
+  & .progress { height: 6px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+  & .progress > .fill { height: 100%; border-radius: 999px; background: var(--primary); transition: width 240ms cubic-bezier(0.16,1,0.3,1); }
+  & .progress.ai > .fill { background: var(--ai-grad); }
+
+  /* Tabs */
+  & .tabs { display: flex; gap: 0; border-bottom: 1px solid var(--border); }
+  & .tab { padding: 9px 14px; font-size: 13px; font-weight: 500; color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -1px; display: inline-flex; align-items: center; gap: 6px; transition: color 120ms, border-color 120ms; }
+  & .tab:hover { color: var(--fg-2); }
+  & .tab.active { color: var(--fg); border-bottom-color: var(--primary); font-weight: 600; }
+  & .tab .count { font-size: 10.5px; font-weight: 600; background: var(--surface-2); color: var(--muted); border-radius: 999px; padding: 1px 6px; min-width: 18px; text-align: center; }
+  & .tab.active .count { background: var(--primary-soft); color: var(--primary); }
+
+  /* Segment control */
+  & .segment { display: inline-flex; padding: 3px; background: var(--surface-2); border-radius: 7px; gap: 2px; }
+  & .segment > button { padding: 4px 12px; font-size: 12.5px; font-weight: 500; border-radius: 5px; color: var(--muted); }
+  & .segment > button.active { background: var(--surface); color: var(--fg); box-shadow: var(--shadow-sm); }
+
+  /* Misc */
+  & .scroll-col { overflow: auto; min-height: 0; }
+  & .hover-ring { transition: transform 140ms, box-shadow 140ms, border-color 140ms; cursor: pointer; }
+  & .hover-ring:hover { border-color: var(--border-strong); box-shadow: var(--shadow-md); transform: translateY(-1px); }
+  & .row-clickable { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: var(--radius-sm); cursor: pointer; transition: background 120ms; }
+  & .row-clickable:hover { background: var(--surface-2); }
+  & .with-dot { position: relative; }
+  & .with-dot::after { content: ""; position: absolute; top: 4px; right: 4px; width: 8px; height: 8px; border-radius: 999px; background: var(--danger); border: 2px solid var(--surface); }
+  & .empty-state { text-align: center; padding: 36px 20px; color: var(--muted); }
+  & .empty-state .icon-wrap { width: 48px; height: 48px; border-radius: 12px; background: var(--surface-2); display: inline-flex; align-items: center; justify-content: center; margin-bottom: 10px; color: var(--muted-2); }
+
+  /* AI typing dots */
+  & .typing-dots span { display: inline-block; width: 5px; height: 5px; border-radius: 999px; background: currentColor; margin: 0 1px; animation: typing 1.2s infinite; }
+  & .typing-dots span:nth-child(2) { animation-delay: 0.15s; }
+  & .typing-dots span:nth-child(3) { animation-delay: 0.3s; }
+
+  /* Code highlighting */
+  & .code-add { background: rgba(34,197,94,0.08); border-left: 2px solid #22c55e; }
+  & .code-del { background: rgba(239,68,68,0.08); border-left: 2px solid #ef4444; text-decoration: line-through; text-decoration-color: rgba(239,68,68,0.4); }
+  & .code-hl  { background: rgba(168,85,247,0.08); }
+
+  /* Chat rich text */
+  & .chat-composer-editor {
+    min-height: 44px; max-height: 160px; overflow-y: auto;
+    padding: 10px 14px; font-size: 13.5px; line-height: 1.55; outline: none;
+  }
+  & .chat-composer-editor p { margin: 0; }
+  /* Tailwind Preflight zeroes list-style; restore it inside the composer. */
+  & .chat-composer-editor ul { list-style: disc; margin: 4px 0; padding-left: 1.35rem; }
+  & .chat-composer-editor ol { list-style: decimal; margin: 4px 0; padding-left: 1.35rem; }
+  & .chat-composer-editor li { margin: 2px 0; }
+  & .chat-composer-editor li p { margin: 0; }
+  & .chat-composer-editor code { font-family: var(--font-mono); font-size: 12px; background: var(--surface-2); padding: 1px 5px; border-radius: 4px; border: 1px solid var(--border); }
+  & .chat-composer-editor a { color: var(--info); text-decoration: underline; }
+  & .chat-composer-editor .chat-mention,
+  & .chat-message-body .chat-mention {
+    color: var(--primary); background: var(--primary-soft); font-weight: 600;
+    padding: 0 4px; border-radius: 5px; white-space: nowrap; text-decoration: none;
+  }
+  & .ProseMirror p.is-editor-empty:first-child::before {
+    content: attr(data-placeholder); float: left; color: var(--muted-2); pointer-events: none; height: 0;
+  }
+  & .chat-message-body { font-size: 13.5px; line-height: 1.55; color: var(--fg); margin-top: 2px; word-break: break-word; }
+  & .chat-message-body p { margin: 0 0 4px; }
+  & .chat-message-body p:last-child { margin-bottom: 0; }
+  & .chat-message-body strong, & .chat-message-body b { font-weight: 600; }
+  & .chat-message-body em, & .chat-message-body i { font-style: italic; }
+  & .chat-message-body s, & .chat-message-body del { text-decoration: line-through; color: var(--muted); }
+  & .chat-message-body code { font-family: var(--font-mono); font-size: 12px; background: var(--surface-2); padding: 1px 5px; border-radius: 4px; border: 1px solid var(--border); }
+  & .chat-message-body a { color: var(--info); text-decoration: underline; }
+  & .chat-message-body ul { list-style: disc; margin: 4px 0; padding-left: 1.25rem; }
+  & .chat-message-body ol { list-style: decimal; margin: 4px 0; padding-left: 1.25rem; }
+  & .chat-message-body li { margin: 2px 0; }
+  & .chat-message-body li p { margin: 0; }
+  & .chat-message-markdown p { margin: 0 0 4px; }
+}
+
+/* ── Global keyframes (referenced by scoped classes & inline anims) ── */
+@keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+@keyframes pulse-dot { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fadeOut { from { opacity: 1; } to { opacity: 0; } }
+@keyframes scaleIn { from { opacity: 0; transform: translateY(8px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes scaleOut { from { opacity: 1; } to { opacity: 0; transform: scale(0.98); } }
+@keyframes slideInUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes slideOutDown { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-8px); } }
+@keyframes slideIn { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes typing { 0%, 60%, 100% { opacity: 0.25; transform: translateY(0); } 30% { opacity: 1; transform: translateY(-3px); } }
+/* Skeleton: base pulse + highlight sweep (needs background-size on the ::after). */
+@keyframes skeleton-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+@keyframes skeleton-sweep { 0% { background-position: 180% 0; } 100% { background-position: -80% 0; } }
+
+/* ── Table cards (admin data tables) ──
+   Desktop: clip to rounded corners. Narrow screens: the card scrolls
+   horizontally so grid tables never force page-level overflow. */
+.flowai-scope .tbl-card { overflow: hidden; }
+@media (max-width: 900px) {
+  .flowai-scope .tbl-card { overflow-x: auto; }
+  .flowai-scope .tbl-card > div { min-width: 620px; }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   DARK THEME
+   Because the whole app reads from these tokens, overriding them when
+   <html data-theme="dark"> flips every .card / .btn / .badge / .input and
+   every inline var(--x) usage to a cohesive dark palette. A warm, green-tinted
+   near-black - not flat grey - with a brighter primary for contrast.
+   ══════════════════════════════════════════════════════════════════════════ */
+html[data-theme="dark"] .flowai-scope {
+  color-scheme: dark;
+
+  /* shadcn bridge - keep shadcn components (Select, Dialog, …) dark + legible */
+  --color-muted: #1b2421;
+  --color-muted-foreground: #8a958f;
+  --color-accent: #1e2825;
+  --color-accent-foreground: #e8ede9;
+  --color-background: #141b18;
+  --color-foreground: #e8ede9;
+  --color-card: #141b18;
+  --color-card-foreground: #e8ede9;
+  --color-popover: #181f1c;
+  --color-popover-foreground: #e8ede9;
+  --color-border: #2a332f;
+  --color-input: #2a332f;
+  --color-ring: #2ea043;
+  --color-secondary: #1b2320;
+  --color-secondary-foreground: #e8ede9;
+
+  --bg: #0b100e;
+  --surface: #141b18;
+  --surface-2: #1b2320;
+  --surface-3: #26302b;
+  --border: #262f2b;
+  --border-strong: #3a453f;
+  --fg: #e8ede9;
+  --fg-2: #b7c1bc;
+  --muted: #8b968f;
+  --muted-2: #69736d;
+  --primary: #2ea043;
+  --primary-hover: #3fb457;
+  --primary-fg: #ffffff;
+  --primary-soft: #102a1a;
+  --primary-soft-2: #163a20;
+  --ring: #2ea043;
+  --success: #3fb950;
+  --success-soft: #102a1a;
+  --warning: #d29922;
+  --warning-soft: #2a2312;
+  --danger: #f85149;
+  --danger-soft: #2c1614;
+  --info: #58a6ff;
+  --info-soft: #0f2438;
+  --violet: #a78bfa;
+  --violet-soft: #1d1836;
+  --pink: #f778ba;
+  --orange: #f0883e;
+  --emerald: #3fb950;
+  --ai-grad-soft: linear-gradient(135deg, #102a1a 0%, #0d2626 60%, #0e2036 100%);
+
+  /* Deeper, softer shadows read better on dark surfaces */
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.45), 0 1px 1px rgba(0,0,0,0.35);
+  --shadow: 0 1px 3px rgba(0,0,0,0.5), 0 1px 2px rgba(0,0,0,0.4);
+  --shadow-md: 0 6px 22px rgba(0,0,0,0.55), 0 2px 6px rgba(0,0,0,0.4);
+  --shadow-lg: 0 18px 50px rgba(0,0,0,0.65), 0 6px 16px rgba(0,0,0,0.45);
+  --ring-shadow: 0 0 0 3px color-mix(in oklch, var(--ring) 32%, transparent);
+}
+
+/* Grid/reference hairlines that were hardcoded very light (#f1f5f2) - dim them
+   in dark so chart gridlines/dividers don't glow. */
+html[data-theme="dark"] .flowai-scope svg line[stroke="#f1f5f2"] { stroke: #242d29; }
+
+/* The brand mark art is black-on-transparent; invert it to white in dark mode so
+   it stays visible on dark surfaces. (Elements that already pass tone="light"
+   apply their own inline invert and live outside .flowai-scope, so no conflict.) */
+html[data-theme="dark"] .flowai-scope img[alt="FlowAI"] { filter: brightness(0) invert(1); }

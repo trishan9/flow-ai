@@ -1,0 +1,304 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "./flowai-scope.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-space-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  /* shadcn/Tailwind tokens - FlowAI green palette */
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.09 0.02 160);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.09 0.02 160);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.09 0.02 160);
+  --primary: oklch(0.527 0.162 148.7);   /* #15803d */
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.97 0.01 148);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.5 0.02 155);
+  --accent: oklch(0.96 0.02 148);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.91 0.01 155);
+  --input: oklch(0.91 0.01 155);
+  --ring: oklch(0.527 0.162 148.7);
+  --chart-1: oklch(0.527 0.162 148.7);
+  --chart-2: oklch(0.6 0.14 178);
+  --chart-3: oklch(0.55 0.12 200);
+  --chart-4: oklch(0.65 0.15 148);
+  --chart-5: oklch(0.4 0.1 148);
+  --radius: 0.5rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.09 0.02 160);
+  --sidebar-primary: oklch(0.527 0.162 148.7);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.97 0.01 148);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.91 0.01 155);
+  --sidebar-ring: oklch(0.527 0.162 148.7);
+
+  /* FlowAI semantic design tokens */
+  --font: var(--font-inter), "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: var(--font-space-mono), "Space Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --bg: #f5f7f6;
+  --surface: #ffffff;
+  --surface-2: #f8faf9;
+  --surface-3: #e8eeeb;
+  --flowai-border: #e1e8e4;
+  --flowai-border-strong: #c9d4ce;
+  --fg: #0b1410;
+  --fg-2: #2f3a34;
+  --flowai-muted: #6a7570;
+  --flowai-muted-2: #99a39d;
+  --flowai-primary: #15803d;
+  --flowai-primary-hover: #126e34;
+  --primary-soft: #ecfdf3;
+  --primary-soft-2: #d8f5e1;
+  --ai-grad: linear-gradient(135deg, #16a34a 0%, #14b8a6 55%, #0ea5e9 100%);
+  --ai-grad-soft: linear-gradient(135deg, #ecfdf3 0%, #ecfeff 60%, #eff6ff 100%);
+  --shadow-sm: 0 1px 2px rgba(11, 20, 16, 0.05);
+  --shadow: 0 1px 3px rgba(11, 20, 16, 0.08), 0 1px 2px rgba(11, 20, 16, 0.05);
+  --shadow-md: 0 4px 16px rgba(11, 20, 16, 0.08), 0 2px 4px rgba(11, 20, 16, 0.05);
+  --shadow-lg: 0 12px 40px rgba(11, 20, 16, 0.12), 0 4px 12px rgba(11, 20, 16, 0.06);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+/* Force a light shadcn surface even when <html> has the .dark class. Used by the
+   auth pages, which are a light form beside a fixed dark marketing panel - so the
+   app's dark preference must not turn their inputs/buttons half-dark. Re-declares
+   the raw tokens to their :root light values; because custom properties resolve
+   from the nearest ancestor, this wins for the subtree over html.dark. */
+.force-light {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.09 0.02 160);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.09 0.02 160);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.09 0.02 160);
+  --primary: oklch(0.527 0.162 148.7);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.97 0.01 148);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.5 0.02 155);
+  --accent: oklch(0.96 0.02 148);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.91 0.01 155);
+  --input: oklch(0.91 0.01 155);
+  --ring: oklch(0.527 0.162 148.7);
+  color-scheme: light;
+  color: var(--color-foreground);
+}
+
+/* ── FlowAI showcase animations ──────────────────────────────── */
+
+@keyframes floatY {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-10px); }
+}
+
+@keyframes floatYSlow {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-14px); }
+}
+
+@keyframes orbPulse {
+  0%, 100% { transform: scale(1);    opacity: 1;    }
+  50%       { transform: scale(1.14); opacity: 0.72; }
+}
+
+@keyframes slideUpFade {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+@keyframes liveDot {
+  0%, 100% { opacity: 1;   box-shadow: 0 0 0 0 rgba(34,197,94,0.5); }
+  50%       { opacity: 0.6; box-shadow: 0 0 0 5px rgba(34,197,94,0); }
+}
+
+@keyframes windowGlow {
+  0%, 100% { box-shadow: 0 20px 60px rgba(0,0,0,0.25), 0 8px 24px rgba(0,0,0,0.15); }
+  50%       { box-shadow: 0 24px 70px rgba(0,0,0,0.3),  0 10px 28px rgba(20,184,166,0.12); }
+}
+
+/* Feature tile hover */
+.showcase-feature {
+  transition: background 220ms cubic-bezier(0.16,1,0.3,1),
+              border-color 220ms cubic-bezier(0.16,1,0.3,1),
+              transform 220ms cubic-bezier(0.16,1,0.3,1);
+}
+.showcase-feature:hover {
+  background: rgba(255,255,255,0.14) !important;
+  border-color: rgba(20,184,166,0.45) !important;
+  transform: translateY(-2px);
+}
+
+/* Entrance stagger helpers */
+.anim-slide-up {
+  animation: slideUpFade 0.6s cubic-bezier(0.16,1,0.3,1) both;
+}
+
+/* ── Sonner toast font override ──────────────────────────────── */
+[data-sonner-toaster],
+[data-sonner-toast],
+[data-sonner-toast] * {
+  font-family: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif !important;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    font-size: 14px;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font);
+    font-feature-settings: "ss01";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    line-height: 1.45;
+  }
+
+  ::selection {
+    background: color-mix(in oklch, var(--primary) 25%, transparent);
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #e4e4e7;
+    border-radius: 999px;
+    border: 2px solid var(--bg);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #d4d4d8;
+  }
+}
+
+/* ── Dashboard responsive: collapse inline multi-column grid rows on mobile ── */
+@media (max-width: 899px) {
+  .dash-body { padding: 16px 14px !important; }
+  .dash-body > div[style*="grid"] { grid-template-columns: 1fr !important; }
+}
+
+/* ── Topbar responsive (≤560px): icon-only search, compact New task ── */
+@media (max-width: 560px) {
+  .tb-greeting-meta { display: none; }
+  .tb-search { width: 40px !important; padding: 0 !important; justify-content: center; }
+  .tb-search-label, .tb-search-kbd { display: none; }
+  .tb-newtask-label { display: none; }
+  .tb-newtask { padding: 0 10px !important; }
+}
+
+/* ── DM list row: reveal the "more" (profile) kebab on hover/focus ── */
+.dm-kebab { opacity: 0; transition: opacity 120ms ease; }
+.dm-row:hover .dm-kebab,
+.dm-row:focus-within .dm-kebab { opacity: 1; }
+.dm-kebab:hover { background: var(--surface-2); color: var(--fg-2); }
+
+/* ── Skip to main content - WCAG 2.4.1 (Bypass Blocks). Off-screen until a
+   keyboard user Tabs to it, then it slides in as the first stop. ── */
+.skip-link {
+  position: fixed; top: 8px; left: 8px; z-index: 1000;
+  transform: translateY(-160%); transition: transform 160ms cubic-bezier(0.16,1,0.3,1);
+  background: #15803d; color: #fff; padding: 10px 16px; border-radius: 8px;
+  font-size: 13px; font-weight: 600; text-decoration: none;
+  box-shadow: 0 8px 24px rgba(11,20,16,0.18);
+}
+.skip-link:focus { transform: translateY(0); outline: none; box-shadow: 0 0 0 3px rgba(21,128,61,0.35), 0 8px 24px rgba(11,20,16,0.18); }
+
+/* ── Respect the OS "reduce motion" setting everywhere (WCAG 2.3.3). Only
+   active when the user has explicitly asked for reduced motion. ── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
