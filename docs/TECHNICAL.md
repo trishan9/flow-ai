@@ -1,4 +1,4 @@
-# FlowAI — Technical Implementation
+# FlowAI - Technical Implementation
 
 How FlowAI is actually built: the stack, the backend and frontend architecture, the AI layer, real-time
 systems, code execution, automations, and integrations. This is the engineering reference (UX is covered
@@ -34,13 +34,13 @@ separately in `docs/ux/` and `docs/DESIGN-SYSTEM.md`).
 ## 2. Tech stack
 
 ### Frontend
-- **Next.js 16.2.6** (a modified build — see `frontend/AGENTS.md`), **React 19.2.4**, **TypeScript**,
+- **Next.js 16.2.6** (a modified build - see `frontend/AGENTS.md`), **React 19.2.4**, **TypeScript**,
   **Turbopack**, **pnpm**.
 - **Styling**: Tailwind v4 (`@tailwindcss/postcss`) + the FlowAI design system (`app/flowai-scope.css`,
   token-driven) + shadcn components built on **Base UI** (`@base-ui/react`); `class-variance-authority`,
   `clsx`, `tailwind-merge`.
 - **Forms & validation**: `react-hook-form` + `zod` (`@hookform/resolvers`).
-- **Rich editing**: **TipTap** (docs editor, chat composer — mentions, links, placeholders);
+- **Rich editing**: **TipTap** (docs editor, chat composer - mentions, links, placeholders);
   **CodeMirror** / `@uiw/react-codemirror` + **Sandpack** (`@codesandbox/sandpack-react`) for the AI
   Code live editor/preview; **Prism** for read-only highlighting.
 - **Visual builders**: **React Flow** (`@xyflow/react`) for the Automation canvas; **FullCalendar** for
@@ -77,18 +77,18 @@ HTTP request
       → app/models/<domain>.py       (SQLAlchemy ORM) → PostgreSQL (async session)
 ```
 
-- **`app/core/`** — cross-cutting infrastructure:
-  - `config.py` — typed settings from env (DB URL, provider keys, OAuth secrets, LiveKit, e2b…).
-  - `database.py` — async engine + `AsyncSessionLocal`; sessions injected per request.
-  - `dependencies.py` — FastAPI dependencies (current user, current workspace, DB session).
-  - `security.py` / `crypto.py` — JWT issue/verify; Fernet/AES encryption for integration tokens.
+- **`app/core/`** - cross-cutting infrastructure:
+  - `config.py` - typed settings from env (DB URL, provider keys, OAuth secrets, LiveKit, e2b…).
+  - `database.py` - async engine + `AsyncSessionLocal`; sessions injected per request.
+  - `dependencies.py` - FastAPI dependencies (current user, current workspace, DB session).
+  - `security.py` / `crypto.py` - JWT issue/verify; Fernet/AES encryption for integration tokens.
   - `ratelimit.py`, `exceptions.py`, `logging.py`.
-- **`app/api/v1/endpoints/`** — ~37 routers, one per domain (auth, workspaces, tasks, chat, ai, aicode,
+- **`app/api/v1/endpoints/`** - ~37 routers, one per domain (auth, workspaces, tasks, chat, ai, aicode,
   meetings, billing, integrations, admin, health, …).
-- **`app/services/`** — the logic: `permissions.py`, `ai/` (see §5), `livekit.py`, `sandbox.py`,
+- **`app/services/`** - the logic: `permissions.py`, `ai/` (see §5), `livekit.py`, `sandbox.py`,
   `automation_runner.py` + `automation_scheduler.py`, `gdrive.py`/`gmail.py`/`gcalendar.py`/`github.py`,
   `billing/`, `notify.py`, `uploads.py`, `pptx_export.py`, `limits.py`.
-- **`app/models/`** — ~23 ORM modules (user, session, workspace, role, task, chat, meeting, calendar,
+- **`app/models/`** - ~23 ORM modules (user, session, workspace, role, task, chat, meeting, calendar,
   file, notification, content, codegen, design, automation, crm, invoice, billing, timesheet, usage,
   drive, email, integration, platform).
 - **Migrations**: Alembic (`backend/migrations/`, `alembic.ini`). Schema changes are versioned, not
@@ -112,7 +112,7 @@ HTTP request
 **Authorization (roles & permissions).**
 - Four workspace roles: **owner · admin · member · viewer**.
 - `services/permissions.py` is the single source of truth. Owners/admins receive the full permission
-  set; members and viewers get scoped subsets. **Every mutation checks permissions server-side** — the
+  set; members and viewers get scoped subsets. **Every mutation checks permissions server-side** - the
   UI hiding a button is convenience, not the security boundary.
 - The frontend mirrors this in `contexts/permissions.tsx` purely to adapt the UI (hide/disable actions);
   it never grants access.
@@ -133,12 +133,12 @@ HTTP request
 - **Error humanization**: `humanize_ai_error` converts raw provider errors (quota JSON blobs, rate-limit
   dumps) into one plain-language sentence, so users never see a stack trace or a 500-line quota object.
 - **Feature services**:
-  - `gemini.py` — the general completion/stream entrypoint (briefings, chat answers, summaries, content).
-  - `code_agent.py` — the AI Code pair-programmer (generate/edit code, run in a sandbox — see §7).
-  - `decision_extractor.py` — pulls structured **decisions** out of chat/meeting text.
-  - `voice.py` — voice/TTS features.
+  - `gemini.py` - the general completion/stream entrypoint (briefings, chat answers, summaries, content).
+  - `code_agent.py` - the AI Code pair-programmer (generate/edit code, run in a sandbox - see §7).
+  - `decision_extractor.py` - pulls structured **decisions** out of chat/meeting text.
+  - `voice.py` - voice/TTS features.
 - **Where AI shows up**: the dashboard **Morning Briefing**, chat **Summarize** + AI replies, AI Code, AI
-  Content, AI Design, decision extraction, and meeting summaries — each hitting `endpoints/ai.py`,
+  Content, AI Design, decision extraction, and meeting summaries - each hitting `endpoints/ai.py`,
   `aicode.py`, `design.py`, `dashboard.py`, or `meetings.py`.
 - **Usage & limits**: `models/usage.py` + `services/limits.py` meter AI usage per workspace against plan
   limits (surfaced on the dashboard as "AI credits").
@@ -207,7 +207,7 @@ HTTP request
 | Files | `files`, `uploads` | Files | |
 | Insights | `dashboard`, `analytics`, `activity`, `notifications` | Home, Analytics, Inbox | |
 | Platform admin | `admin`, `admin_reports`, `platform` | `/admin` | superadmin only |
-| Ops | `health` | — | liveness + DB check |
+| Ops | `health` | - | liveness + DB check |
 
 ---
 
@@ -219,11 +219,11 @@ HTTP request
 - **Data layer**: one typed client per domain in `lib/api/*` over a shared `http.ts` fetch wrapper
   (credentialed, auto-refresh on 401) and `stream.ts` for SSE. Server components fetch initial data;
   client components mutate and revalidate.
-- **State**: React context for cross-cutting state — `current-user`, `permissions`, `workspace-context`,
+- **State**: React context for cross-cutting state - `current-user`, `permissions`, `workspace-context`,
   plus theme (`lib/theme.tsx`) and i18n (`lib/i18n.tsx`) providers.
 - **Design system**: token-driven CSS under `.flowai-scope` (`app/flowai-scope.css`) with shadcn/Base UI
   primitives bridged in; documented in `docs/DESIGN-SYSTEM.md` and browsable at `/design-system`.
-- **Wayfinding**: per-page browser-tab titles via Next's metadata API — each route exports a `title`
+- **Wayfinding**: per-page browser-tab titles via Next's metadata API - each route exports a `title`
   (server `page.tsx`, or a one-line server `layout.tsx` for client pages) composed with the root
   `"%s · FlowAI"` template, so tabs read "Chat · FlowAI", "Tasks · FlowAI". The favicon (`app/icon.svg`)
   is theme-aware (white on dark tab bars).
@@ -235,9 +235,9 @@ HTTP request
 - **Frontend**: `pnpm dev` (Turbopack), `pnpm build` / `pnpm start`, `pnpm storybook` /
   `pnpm build-storybook`, `pnpm test` (Vitest + React Testing Library).
 - **Backend**: run with Uvicorn (`fastapi[standard]`); dependencies and scripts via **uv**
-  (`uv run python -m scripts.<name>` — e.g. `seed_demo`, `seed_my_workspace`, `grant_admin`,
+  (`uv run python -m scripts.<name>` - e.g. `seed_demo`, `seed_my_workspace`, `grant_admin`,
   `set_ws_role`). Schema via `alembic upgrade head`.
-- **Config**: environment-driven (`app/core/config.py` / `backend/.env.example`) — DB URL, provider API
+- **Config**: environment-driven (`app/core/config.py` / `backend/.env.example`) - DB URL, provider API
   keys (`OPENAI_API_KEY`, `GEMINI_API_KEY`, `ANTHROPIC_API_KEY`), OAuth client secrets, LiveKit keys, e2b
   key, Resend key. Missing optional keys degrade gracefully (e.g. no AI key → AI features report
   unavailable rather than crash).
@@ -246,11 +246,11 @@ HTTP request
 
 ## 13. Notable engineering decisions
 
-- **Provider-agnostic AI** — one interface over OpenAI/Gemini/Anthropic, key-driven at runtime, so the
+- **Provider-agnostic AI** - one interface over OpenAI/Gemini/Anthropic, key-driven at runtime, so the
   app isn't locked to a vendor and degrades gracefully when a key is absent.
-- **Server-enforced permissions + optimistic UI** — snappy interactions without trusting the client.
-- **Token-driven design system** — theming (light/dark) is a one-file palette override; see
+- **Server-enforced permissions + optimistic UI** - snappy interactions without trusting the client.
+- **Token-driven design system** - theming (light/dark) is a one-file palette override; see
   `docs/DESIGN-SYSTEM.md`.
-- **Isolated code execution** — AI-generated code runs in e2b sandboxes, never in-process.
-- **Encrypted integration tokens** — third-party OAuth tokens are encrypted at rest.
-- **Streaming everywhere it matters** — SSE for AI output, WebSocket for chat, LiveKit for meetings.
+- **Isolated code execution** - AI-generated code runs in e2b sandboxes, never in-process.
+- **Encrypted integration tokens** - third-party OAuth tokens are encrypted at rest.
+- **Streaming everywhere it matters** - SSE for AI output, WebSocket for chat, LiveKit for meetings.

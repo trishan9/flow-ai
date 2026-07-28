@@ -111,7 +111,7 @@ export function ModalProvider({ children }: { children: ReactNode }) {
           />
 
           {/* Modal container. `.flowai-scope` so the FlowAI design tokens
-              (var(--muted) = gray text/icons, etc.) resolve here — the modal is
+              (var(--muted) = gray text/icons, etc.) resolve here - the modal is
               rendered as a sibling of AppShell, outside its scope, so without
               this var(--muted) falls back to shadcn's near-white and icons/muted
               text become invisible. */}

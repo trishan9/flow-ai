@@ -89,7 +89,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   if (!isMobile) {
     return (
       // `.flowai-scope` makes the FlowAI design tokens (var(--muted) = gray text,
-      // etc.) resolve for the whole shell — the sidebar, top bar and dashboard live
+      // etc.) resolve for the whole shell - the sidebar, top bar and dashboard live
       // outside FlowAIScreen, so without this they'd fall back to shadcn's :root
       // tokens where --muted is a near-white background (invisible text).
       <div className="flowai-scope" style={{ display: 'flex', height: '100svh', background: 'var(--surface)', overflow: 'hidden' }}>

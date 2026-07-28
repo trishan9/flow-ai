@@ -4,7 +4,7 @@
 
 ### The AI-native workspace for modern teams
 
-**Chat · Tasks · Docs · Meetings · Decisions · and a full AI suite — unified in one intelligent workspace.**
+**Chat · Tasks · Docs · Meetings · Decisions · and a full AI suite - unified in one intelligent workspace.**
 
 Built with Next.js 16 + React 19 on the front end and FastAPI + PostgreSQL on the back end, with AI powered by OpenAI, Google Gemini and Anthropic.
 
@@ -32,24 +32,24 @@ Built with Next.js 16 + React 19 on the front end and FastAPI + PostgreSQL on th
 ## What is FlowAI
 
 FlowAI is an **all-in-one team workspace** that replaces the handful of tools most teams juggle every
-day — a chat app, a task board, a docs tool, a meetings tool, a knowledge base — and weaves **AI through
+day - a chat app, a task board, a docs tool, a meetings tool, a knowledge base - and weaves **AI through
 every one of them**. Instead of switching between six tabs, your team communicates, plans, writes,
 decides and ships from a single, fast, beautifully consistent app.
 
 Every morning FlowAI greets you with an **AI briefing** that summarizes what happened overnight and
 what needs your attention. It **summarizes your busy channels**, **turns meetings into decisions and
 action items**, **writes and reviews code**, **drafts docs and content**, and **automates the busywork**
-— all inside your workspace, with your data.
+all inside your workspace, with your data.
 
 In plain terms: it is what you would get if Slack, Notion, Linear, Asana and an AI assistant were built
 as one product from day one.
 
 ## Why FlowAI
 
-- **One app instead of six.** Communication, planning, knowledge and AI in a single workspace — no more
+- **One app instead of six.** Communication, planning, knowledge and AI in a single workspace - no more
   context-switching or copy-pasting between tools.
 - **AI that does the work, not just a chatbot.** AI is built into the dashboard, chat, docs, meetings,
-  code and automations — not bolted on as a side panel.
+  code and automations - not bolted on as a side panel.
 - **Genuinely real-time.** Live chat presence and typing, live video meetings, and instant, optimistic
   UI that updates the moment you act.
 - **Secure by construction.** Every permission is enforced on the server, third-party tokens are
@@ -63,55 +63,55 @@ as one product from day one.
 
 ### Workspace & collaboration
 - **Multi-workspace** with a quick workspace switcher and per-workspace membership.
-- **Team chat** — channels and direct messages, live **presence** and **typing** indicators, threaded
+- **Team chat** - channels and direct messages, live **presence** and **typing** indicators, threaded
   replies, message reactions, **@mentions**, a rich text composer, drag-and-drop **file uploads**, and
   one-click **AI channel summaries**.
-- **Members management** — invite by email or shareable link, assign roles at invite time, change roles
+- **Members management** - invite by email or shareable link, assign roles at invite time, change roles
   inline, and remove members (with confirmation and toasts).
 - **Universal search** across tasks, docs, decisions, meetings and messages.
-- **Notifications & activity feed** — an inbox of unread notifications and a live workspace activity log.
+- **Notifications & activity feed** - an inbox of unread notifications and a live workspace activity log.
 
 ### Planning & execution
-- **Tasks** in three views — **Kanban board**, **list/table**, and **calendar** — with drag-and-drop,
+- **Tasks** in three views - **Kanban board**, **list/table**, and **calendar** - with drag-and-drop,
   priorities, story points, sprints, assignees, due dates, filters and a full **task detail** view with
   user-story description and acceptance criteria.
 - **Projects** with create/read/update/delete and role-based access.
-- **Calendar** — tasks and meetings on one shared, timezone-aware calendar.
+- **Calendar** - tasks and meetings on one shared, timezone-aware calendar.
 
 ### Knowledge & decisions
-- **Docs** — a collaborative rich-text editor (headings, lists, to-dos, code, toggles) with a document
+- **Docs** - a collaborative rich-text editor (headings, lists, to-dos, code, toggles) with a document
   tree, groups/pages hierarchy, and **AI edit** via @mention to rewrite or draft in place.
-- **Decisions** — a dedicated feed of **AI-extracted decisions** from chats and meetings, each with an
+- **Decisions** - a dedicated feed of **AI-extracted decisions** from chats and meetings, each with an
   owner, date, tags and a link back to the source, plus a "log a decision" flow.
 
 ### Meetings
 - **Live video meetings** (LiveKit) with a full room UI.
-- **AI meeting intelligence** — automatic **summaries**, **action items**, extracted **decisions**, a
+- **AI meeting intelligence** - automatic **summaries**, **action items**, extracted **decisions**, a
   timestamped **transcript**, and **speaking-time stats** per attendee.
 
 ### AI suite
-- **AI Code** — a pair-programmer that writes and edits code and **runs it in an isolated sandbox**,
+- **AI Code** - a pair-programmer that writes and edits code and **runs it in an isolated sandbox**,
   with a live editor and preview.
-- **AI Content** — generate blog posts, social and marketing copy with tone and length controls.
-- **AI Design** — describe a screen and get high-fidelity UI suggestions.
-- **Automations** — a visual, node-based workflow builder (triggers → actions) with a background
+- **AI Content** - generate blog posts, social and marketing copy with tone and length controls.
+- **AI Design** - describe a screen and get high-fidelity UI suggestions.
+- **Automations** - a visual, node-based workflow builder (triggers → actions) with a background
   execution engine and run logs.
-- **AI Code Review** — FlowAI reviews pull requests and suggests fixes with severity levels.
+- **AI Code Review** - FlowAI reviews pull requests and suggests fixes with severity levels.
 
 ### Business modules
 - **CRM**, **Invoicing** (PDF export), **Timesheet**, and a **Files** manager.
-- **Billing** — plans (Starter / Pro / Team), **AI credit** metering and limits, billing history with
+- **Billing** - plans (Starter / Pro / Team), **AI credit** metering and limits, billing history with
   invoice downloads, and top-ups via **eSewa**, plus Stripe / Khalti / LemonSqueezy support.
 
 ### Insights & admin
-- **Dashboard / Home** — a personalized greeting, **AI morning briefing**, stat tiles, "your day",
+- **Dashboard / Home** - a personalized greeting, **AI morning briefing**, stat tiles, "your day",
   project health ("project pulse"), team workload, and a live activity feed.
-- **Analytics** — interactive charts for task trends, team contribution, workload balance and AI
+- **Analytics** - interactive charts for task trends, team contribution, workload balance and AI
   adoption.
 - **Platform admin panel** for superadmins, with reports and audit logs.
 
 ### Integrations
-GitHub, Slack, Notion, Figma, Linear, Jira, **Google Drive / Gmail / Calendar / Sheets**, Discord — plus
+GitHub, Slack, Notion, Figma, Linear, Jira, **Google Drive / Gmail / Calendar / Sheets**, Discord - plus
 payment providers (eSewa, Stripe, Khalti). OAuth tokens are **encrypted at rest**.
 
 ### Accounts & onboarding
@@ -122,7 +122,7 @@ payment providers (eSewa, Stripe, Khalti). OAuth tokens are **encrypted at rest*
 
 ### Personalization
 - **Light / dark theme** across the entire app (one-file palette override), with a theme toggle.
-- **Localization** — English and नेपाली (Nepali), switchable live and from workspace settings.
+- **Localization** - English and नेपाली (Nepali), switchable live and from workspace settings.
 - **Profile** and per-user preferences (timezone, locale, notifications).
 
 ---
@@ -150,7 +150,7 @@ payment providers (eSewa, Stripe, Khalti). OAuth tokens are **encrypted at rest*
 - **Authentication** issues short-lived **access** and longer-lived **refresh** JWTs as httpOnly
   cookies; the client refreshes transparently on expiry. Google/GitHub OAuth is supported. Sessions are
   tracked server-side so users can review and revoke them.
-- **Authorization** is centralized and **enforced on the server** for every mutation — the UI only
+- **Authorization** is centralized and **enforced on the server** for every mutation - the UI only
   hides buttons for convenience, never as the security boundary.
 - **Real-time**: chat runs over **WebSockets** (presence, typing, reactions); meetings use **LiveKit**;
   AI responses **stream token-by-token over Server-Sent Events** for a responsive feel.
@@ -195,15 +195,15 @@ payment providers (eSewa, Stripe, Khalti). OAuth tokens are **encrypted at rest*
 
 ## The AI layer
 
-FlowAI's AI service is **provider-agnostic** — the same feature code runs on any configured model,
+FlowAI's AI service is **provider-agnostic** - the same feature code runs on any configured model,
 chosen at runtime by which API key is present:
 
 - **OpenAI** is used when `OPENAI_API_KEY` is set (preferred),
 - otherwise it falls back to **Google Gemini** (`gemini-2.5-flash` / `-lite`),
 - with **Anthropic** also available.
 
-Every AI feature — the morning briefing, chat summaries, doc editing, AI Code/Content/Design,
-automation actions, decision extraction and meeting summaries — flows through this layer. Responses
+Every AI feature - the morning briefing, chat summaries, doc editing, AI Code/Content/Design,
+automation actions, decision extraction and meeting summaries - flows through this layer. Responses
 **stream** to the UI, and raw provider errors (quota blobs, rate-limit dumps) are **rewritten into
 plain-language messages** so users never see a stack trace. Usage is metered per workspace against plan
 limits (surfaced as "AI credits").
@@ -219,7 +219,7 @@ Four workspace roles, enforced server-side:
 | **Owner** | Everything, including transfer ownership and delete the workspace |
 | **Admin** | Manage members, projects, settings and integrations |
 | **Member** | Create and collaborate on tasks, docs, chat, meetings and decisions |
-| **Viewer** | Read-only access — create and destructive actions are hidden/disabled |
+| **Viewer** | Read-only access - create and destructive actions are hidden/disabled |
 
 Roles can be assigned at invite time and changed inline from the members table; changes are logged to
 the workspace activity feed.
@@ -228,25 +228,25 @@ the workspace activity feed.
 
 ## Design & user experience
 
-FlowAI is built on a **single design system** — one token layer (colors, typography, spacing,
+FlowAI is built on a **single design system** - one token layer (colors, typography, spacing,
 elevation, motion) that every component reads from. Because nothing is hard-coded, the look stays
 consistent by construction and **theming is a one-file change**. A live, browsable version of the whole
 system ships at **`/design-system`**, and components are catalogued in **Storybook**.
 
-- **Theming** — full **light and dark** modes across the app, driven by one palette override; the brand
+- **Theming** - full **light and dark** modes across the app, driven by one palette override; the brand
   mark and favicon are theme-aware. A public landing page and the design-system page both have their own
   toggles.
-- **Localization** — the interface is available in **English and Nepali**, switchable live.
-- **Accessibility** — a skip-to-content link, semantic landmarks, keyboard focus rings on every
+- **Localization** - the interface is available in **English and Nepali**, switchable live.
+- **Accessibility** - a skip-to-content link, semantic landmarks, keyboard focus rings on every
   interactive control, ARIA labels on icon buttons, `prefers-reduced-motion` support, and contrast-aware
   color tokens.
-- **Responsive** — every screen adapts from wide desktop down to mobile; tables and toolbars scroll
+- **Responsive** - every screen adapts from wide desktop down to mobile; tables and toolbars scroll
   rather than break the layout.
-- **Considered interactions** — optimistic UI for instant feedback (with the server as the source of
+- **Considered interactions** - optimistic UI for instant feedback (with the server as the source of
   truth), skeleton loading states, empty-state prompts, success/error toasts, confirm dialogs before
   destructive actions, and per-page browser-tab titles so you always know where you are.
 
-The product was designed against established UX principles — **Nielsen's usability heuristics** (visible
+The product was designed against established UX principles - **Nielsen's usability heuristics** (visible
 system status, match to the real world, user control and freedom, consistency, error prevention and
 recovery, recognition over recall, flexibility, minimalist design, help) and the **Laws of UX**
 (Aesthetic-Usability, Hick's, Fitts's, Jakob's, Miller's/chunking, Doherty threshold). In practice that
@@ -284,7 +284,7 @@ flow-ai/
 - **Node.js** 20+ and **pnpm**
 - **Python** 3.13+ and **uv**
 - **PostgreSQL** 14+
-- (Optional, for full functionality) API keys — see [Environment variables](#environment-variables)
+- (Optional, for full functionality) API keys - see [Environment variables](#environment-variables)
 
 ### 1. Backend
 
@@ -308,7 +308,7 @@ pnpm install
 pnpm dev                       # run at http://localhost:3000
 ```
 
-Open **http://localhost:3000** — you'll land on the marketing page; sign up or log in to enter the app.
+Open **http://localhost:3000** - you'll land on the marketing page; sign up or log in to enter the app.
 If you seeded demo data, the seed script prints login credentials (all share one password).
 
 ### 3. Live video (optional)
@@ -319,7 +319,7 @@ a local server.
 
 ## Environment variables
 
-Set these in `backend/.env` (all optional keys degrade gracefully — a missing AI key simply reports AI
+Set these in `backend/.env` (all optional keys degrade gracefully - a missing AI key simply reports AI
 features as unavailable rather than crashing):
 
 | Variable | Purpose |
@@ -366,6 +366,6 @@ The frontend needs `API_URL` (backend origin) in `frontend/.env.local`.
 
 <div align="center">
 
-**FlowAI** — bring your team's work together.
+**FlowAI** - bring your team's work together.
 
 </div>
