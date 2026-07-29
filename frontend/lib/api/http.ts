@@ -24,13 +24,25 @@ export function refreshSession(): Promise<boolean> {
   return refreshPromise
 }
 
+// Shown when the backend is unreachable (fetch rejects, or the dev proxy returns
+// a bare 500 because it couldn't connect upstream).
+const NETWORK_MSG = "We couldn't reach FlowAI. Please check your connection and try again."
+
 async function parseError(res: Response): Promise<string> {
+  // Prefer the backend's own message - it's already written for humans.
   try {
     const body = await res.json()
-    return body?.detail ?? body?.message ?? res.statusText
+    const detail = body?.detail ?? body?.message
+    if (detail) return String(detail)
   } catch {
-    return res.statusText
+    /* no JSON body (e.g. a proxy 500 when the backend is down) */
   }
+  // Otherwise the status is generic ("Internal Server Error" etc.) - never show
+  // that raw; return something a person can actually act on.
+  if (res.status >= 500) return NETWORK_MSG
+  if (res.status === 404) return "We couldn't find what you were looking for."
+  if (res.status === 403) return "You don't have access to that."
+  return res.statusText || "Something went wrong. Please try again."
 }
 
 /**
@@ -51,14 +63,23 @@ export async function apiClient<T>(path: string, options: RequestInit = {}): Pro
       headers: { 'Content-Type': 'application/json', ...(options.headers ?? {}) },
     })
 
-  let res = await send()
+  let res: Response
+  try {
+    res = await send()
+  } catch {
+    throw new Error(NETWORK_MSG)
+  }
 
   // Access token expired → refresh once and retry (never for the auth endpoints
   // themselves, where a 401 is a genuine bad-credentials/expired-session result).
   if (res.status === 401 && !isAuthCall) {
     const refreshed = await refreshSession()
     if (refreshed) {
-      res = await send()
+      try {
+        res = await send()
+      } catch {
+        throw new Error(NETWORK_MSG)
+      }
     } else if (typeof window !== 'undefined') {
       window.location.href = '/login'
       // Surface a clear error to any awaiting caller while the redirect happens.

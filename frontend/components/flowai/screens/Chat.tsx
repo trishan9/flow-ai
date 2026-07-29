@@ -525,6 +525,7 @@ export function ChatScreen() {
             <input ref={fileRef} type="file" accept="image/*" style={{ display: 'none' }}
               onChange={e => { const f = e.target.files?.[0]; if (f) onAttach(f); e.currentTarget.value = '' }} />
             <ChatComposer
+              key={active.id}
               placeholder={active.kind === 'dm' ? `Message ${activeLabel}` : `Message #${active.name}`}
               pending={pending}
               uploading={uploading}

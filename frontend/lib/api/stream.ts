@@ -58,15 +58,19 @@ export async function streamSSE(
       if (!line.startsWith('data:')) continue
       const payload = line.slice(5).trim()
       if (payload === '[DONE]') return full
+      let obj: { delta?: string; error?: string }
       try {
-        const obj = JSON.parse(payload)
-        const delta = obj.delta ?? ''
-        if (delta) {
-          full += delta
-          onDelta(delta, full)
-        }
+        obj = JSON.parse(payload)
       } catch {
-        /* ignore malformed keep-alive lines */
+        continue /* ignore malformed keep-alive lines */
+      }
+      // A distinct error frame: surface it as a thrown error so callers show an
+      // error state instead of treating the message as generated content.
+      if (obj.error) throw new Error(obj.error)
+      const delta = obj.delta ?? ''
+      if (delta) {
+        full += delta
+        onDelta(delta, full)
       }
     }
   }

@@ -93,6 +93,19 @@ export function ChatComposer({
 
   React.useEffect(() => { editorRef.current = editor }, [editor])
 
+  // Keep the empty-composer placeholder in sync with the active channel. TipTap
+  // bakes the Placeholder option in at editor creation, so switching channels
+  // otherwise leaves it stuck on the first channel's name (e.g. "Message #kkk").
+  React.useEffect(() => {
+    if (!editor) return
+    const ext = editor.extensionManager.extensions.find((e) => e.name === 'placeholder')
+    if (ext) ext.options.placeholder = placeholder
+    // The CSS placeholder reads `data-placeholder` on the editor root too.
+    editor.view.dom.setAttribute('data-placeholder', placeholder)
+    // Re-run the placeholder plugin's decorations with the new text.
+    editor.view.dispatch(editor.state.tr)
+  }, [placeholder, editor])
+
   // Wire Enter-to-send once editor exists
   React.useEffect(() => {
     if (!editor) return

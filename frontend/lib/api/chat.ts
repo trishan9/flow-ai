@@ -80,7 +80,10 @@ export function getWsToken(): Promise<{ token: string }> {
 }
 
 export function wsUrl(channelId: string, token: string): string {
-  const base = process.env.NEXT_PUBLIC_WS_URL ?? `ws://${typeof window !== 'undefined' ? window.location.hostname : 'localhost'}:8000/ws`
+  // The chat WebSocket connects directly to the backend (the `/ws` path is not
+  // proxied by Next's rewrites). Prefer NEXT_PUBLIC_WS_URL; the fallback matches
+  // the backend's port (8002) so chat/typing/presence still work if it's unset.
+  const base = process.env.NEXT_PUBLIC_WS_URL ?? `ws://${typeof window !== 'undefined' ? window.location.hostname : 'localhost'}:8002/ws`
   return `${base}/chat/${channelId}?token=${encodeURIComponent(token)}`
 }
 

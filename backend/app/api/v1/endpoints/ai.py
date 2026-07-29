@@ -106,8 +106,13 @@ async def _flush_tokens(db) -> None:
 
 def _stream(prompt: str, model: str = FLASH) -> StreamingResponse:
     async def gen() -> AsyncIterator[str]:
-        async for delta in stream_text(prompt, model=model):
-            yield sse({"delta": delta})
+        try:
+            async for delta in stream_text(prompt, model=model):
+                yield sse({"delta": delta})
+        except Exception as exc:  # provider / network / config failure
+            # Emit a distinct error frame so the client shows an error state
+            # rather than inserting the message as if it were generated content.
+            yield sse({"error": humanize_ai_error(exc)})
         yield SSE_DONE
 
     return StreamingResponse(gen(), media_type=_SSE_MEDIA)
@@ -163,7 +168,8 @@ async def ask_ai(body: AskRequest, current_user: CurrentUser, db: DbDep) -> AskR
         await _flush_tokens(db)
         return AskResponse(answer=answer or "I couldn't generate an answer just now.", ai=True)
     except Exception as exc:
-        return AskResponse(answer=f"AI is unavailable right now ({exc}).", ai=False)
+        # Never leak the raw provider blob - classify into one plain-language line.
+        return AskResponse(answer=humanize_ai_error(exc), ai=False)
 
 
 # ── App Builder (Lovable-style: prompt → runnable React app files) ──────────

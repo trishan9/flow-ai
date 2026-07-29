@@ -29,7 +29,7 @@ def humanize_ai_error(exc: object) -> str:
     if any(s in raw for s in ("resource_exhausted", "quota", "rate limit", "ratelimit", "429", "insufficient_quota")):
         return "FlowAI is over its usage limit right now. Please try again in a minute."
     if any(s in raw for s in ("api key", "api_key", "unauthenticated", "permission", "401", "403")):
-        return "FlowAI isn't configured correctly (API key/permission issue)."
+        return "FlowAI's AI features aren't available right now. Please try again shortly. If it keeps happening, contact your workspace admin."
     if any(s in raw for s in ("timeout", "timed out", "deadline")):
         return "FlowAI took too long to respond. Please try again."
     if any(s in raw for s in ("connection", "network", "unavailable", "503")):
@@ -96,34 +96,34 @@ async def generate_text(prompt: str, *, model: str = FLASH) -> str:
 
 
 async def stream_text(prompt: str, *, model: str = FLASH) -> AsyncIterator[str]:
-    """Yield text deltas. OpenAI when configured, else Gemini."""
+    """Yield text deltas. OpenAI when configured, else Gemini.
+
+    Raises on failure (missing key, quota, provider/network error). Streaming
+    callers must catch and emit a distinct SSE ``error`` frame - never let the
+    message leak into the output as if it were generated content."""
     if not ai_enabled():
-        yield "AI is not configured. Set OPENAI_API_KEY (or GEMINI_API_KEY) in the backend .env."
-        return
-    try:
-        if openai_active():
-            stream = await _get_openai().chat.completions.create(
-                model=settings.openai_model,
-                messages=[{"role": "user", "content": prompt}],
-                stream=True,
-                stream_options={"include_usage": True},
-            )
-            async for chunk in stream:
-                usage = getattr(chunk, "usage", None)
-                if usage and getattr(usage, "total_tokens", 0):
-                    ai_tokens_used.set(ai_tokens_used.get() + usage.total_tokens)
-                if chunk.choices and chunk.choices[0].delta and chunk.choices[0].delta.content:
-                    yield chunk.choices[0].delta.content
-            return
-        client = get_ai_client()
-        stream = await client.aio.models.generate_content_stream(model=model, contents=prompt)
+        raise RuntimeError("AI is not configured (no API key set).")
+    if openai_active():
+        stream = await _get_openai().chat.completions.create(
+            model=settings.openai_model,
+            messages=[{"role": "user", "content": prompt}],
+            stream=True,
+            stream_options={"include_usage": True},
+        )
         async for chunk in stream:
-            _add_tokens(chunk)  # the final chunk carries usage_metadata
-            text = getattr(chunk, "text", None)
-            if text:
-                yield text
-    except Exception as exc:  # pragma: no cover - network/SDK failure path
-        yield f"\n{humanize_ai_error(exc)}"
+            usage = getattr(chunk, "usage", None)
+            if usage and getattr(usage, "total_tokens", 0):
+                ai_tokens_used.set(ai_tokens_used.get() + usage.total_tokens)
+            if chunk.choices and chunk.choices[0].delta and chunk.choices[0].delta.content:
+                yield chunk.choices[0].delta.content
+        return
+    client = get_ai_client()
+    stream = await client.aio.models.generate_content_stream(model=model, contents=prompt)
+    async for chunk in stream:
+        _add_tokens(chunk)  # the final chunk carries usage_metadata
+        text = getattr(chunk, "text", None)
+        if text:
+            yield text
 
 
 def parse_json(text: str) -> dict:

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
 import {
   Bell, Search, HelpCircle, Plus, ArrowRight, BookOpen, MessageSquare,
-  Keyboard, Sparkles, X,
+  Keyboard, Sparkles, X, LifeBuoy,
 } from 'lucide-react'
 import { useWorkspace } from '@/contexts/workspace-context'
 import { useModal } from '@/components/layout/modal-context'
@@ -13,6 +13,7 @@ import { NewTaskModal } from '@/components/layout/NewTaskModal'
 import { useCurrentUser } from '@/contexts/current-user'
 import { useI18n } from '@/lib/i18n'
 import { listNotifications, markAllRead, type Notification } from '@/lib/api/notifications'
+import { shortcutGroups, isTypingTarget } from '@/lib/shortcuts'
 
 function useClickOutside(onClose: () => void) {
   const ref = useRef<HTMLDivElement>(null)
@@ -126,27 +127,40 @@ function NotificationsBell() {
   )
 }
 
-const SHORTCUTS: { keys: string; label: string }[] = [
-  { keys: '⌘K', label: 'Open command palette / search' },
-  { keys: '⌘⏎', label: 'Create a task (in the task modal)' },
-  { keys: '⌘⇧K', label: 'Quick create menu' },
-  { keys: 'Esc', label: 'Close any modal or menu' },
-]
+/** One <kbd> chip per key, so combos render as e.g. [Ctrl]+[K] with no glyph tofu. */
+function KbdKeys({ keys }: { keys: string[] }) {
+  return (
+    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+      {keys.map((k, i) => (
+        <span key={i} style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+          {i > 0 && <span style={{ fontSize: 11, color: 'var(--muted-2)' }}>+</span>}
+          <kbd style={{ fontSize: 11.5, fontWeight: 600, minWidth: 22, textAlign: 'center', padding: '2px 7px', borderRadius: 6, border: '1px solid var(--border)', borderBottomWidth: 2, background: 'var(--surface-2)', color: 'var(--fg)', fontFamily: 'var(--font-mono)', lineHeight: 1.5 }}>{k}</kbd>
+        </span>
+      ))}
+    </span>
+  )
+}
 
 function ShortcutsModal() {
   const { close } = useModal()
+  const groups = shortcutGroups()
   return (
-    <div style={{ width: 420, background: 'var(--surface)', borderRadius: 12, overflow: 'hidden' }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '16px 20px 12px' }}>
+    <div style={{ width: 460, maxWidth: '92vw', background: 'var(--surface)', borderRadius: 12, overflow: 'hidden' }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '16px 20px 8px' }}>
         <Keyboard size={16} color="var(--primary)" />
         <span style={{ fontSize: 15, fontWeight: 700, color: 'var(--fg)', flex: 1 }}>Keyboard shortcuts</span>
-        <button onClick={close} style={{ ...topBtn, width: 28, height: 28 }}><X size={14} color="var(--muted-2)" /></button>
+        <button onClick={close} aria-label="Close" style={{ ...topBtn, width: 28, height: 28 }}><X size={14} color="var(--muted-2)" /></button>
       </div>
-      <div style={{ padding: '4px 20px 18px' }}>
-        {SHORTCUTS.map(s => (
-          <div key={s.keys} style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '9px 0', borderTop: '1px solid var(--surface-3)', fontSize: 13, color: 'var(--fg-2)' }}>
-            <span style={{ flex: 1 }}>{s.label}</span>
-            <span style={{ fontSize: 11.5, fontWeight: 600, padding: '2px 8px', borderRadius: 6, border: '1px solid var(--border)', background: 'var(--surface-2)', color: 'var(--fg)', fontFamily: 'var(--font-mono)' }}>{s.keys}</span>
+      <div style={{ padding: '0 20px 18px', maxHeight: '70vh', overflowY: 'auto' }}>
+        {groups.map(g => (
+          <div key={g.title} style={{ marginTop: 14 }}>
+            <div style={{ fontSize: 10.5, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--muted)', marginBottom: 2 }}>{g.title}</div>
+            {g.items.map(s => (
+              <div key={s.label} style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '9px 0', borderTop: '1px solid var(--surface-3)', fontSize: 13, color: 'var(--fg-2)' }}>
+                <span style={{ flex: 1 }}>{s.label}</span>
+                <KbdKeys keys={s.keys} />
+              </div>
+            ))}
           </div>
         ))}
       </div>
@@ -176,6 +190,7 @@ function HelpMenu() {
       <button onClick={() => setOpen(o => !o)} title="Help" aria-label="Help and resources" aria-haspopup="menu" aria-expanded={open} style={topBtn}><HelpCircle size={16} strokeWidth={1.8} color="var(--muted)" /></button>
       {open && (
         <div style={{ ...popStyle, width: 230, padding: 4 }}>
+          {item(<LifeBuoy size={14} />, 'Help center', () => router.push(wsId ? `/w/${wsId}/help` : '/'))}
           {item(<BookOpen size={14} />, 'Workspace docs', () => router.push(wsId ? `/w/${wsId}/docs` : '/'))}
           {item(<MessageSquare size={14} />, 'Contact support', () => window.open('mailto:support@flowai.dev', '_blank'))}
           <div style={{ height: 1, background: 'var(--border)', margin: '4px 0' }} />
@@ -203,10 +218,14 @@ export function Topbar({ title = 'Dashboard' }: TopbarProps) {
   // template in the root layout) - server-rendered, so no flash and no override war
   // with the framework.
 
-  // Global ⌘K / Ctrl-K to open the command palette.
+  // Global keyboard shortcuts: ⌘/Ctrl-K opens the command palette; "?" opens the
+  // keyboard-shortcuts help (ignored while typing in a field/editor).
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); open(<CommandPalette />) }
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); open(<CommandPalette />); return }
+      if (e.key === '?' && !e.metaKey && !e.ctrlKey && !e.altKey && !isTypingTarget(e.target)) {
+        e.preventDefault(); open(<ShortcutsModal />)
+      }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
